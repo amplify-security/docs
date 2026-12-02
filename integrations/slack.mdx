@@ -10,7 +10,8 @@ Bringing Amplify Console to where your team already talks. With the app installe
 - **People chat with the agent from Slack.** A direct message to Amplify Console gets the same agent you use
   in [chat](/interactive/chat) in the web console, with the same tools and the same access to your
   organization's projects and findings.
-- **The agent answers @-mentions** in channels an admin chooses, replying in a thread the channel can see.
+- **The agent answers @-mentions** in public channels an admin chooses and in private channels it's invited
+  to, replying in a thread the channel can see.
 - **Workflows post their results to a channel** through the **Post to Slack** [output](/workflows/outputs#post-to-slack).
 - **Agents can post, reply, and react in Slack** as the Amplify Console bot, in chat and in workflow steps.
 
@@ -78,12 +79,31 @@ conversation in the web console.
 
 ## Channel @-mentions
 
-The agent answers @-mentions only in channels an organization admin has chosen. Until an admin chooses some,
-it ignores mentions everywhere.
+The agent answers @-mentions in public channels an organization admin has chosen, and in private channels
+it has been invited to. Until then, it ignores mentions everywhere.
 
-To choose channels, on **Connections**, click **Channels** on the Slack workspace's card. In the
-**Slack channels** dialog, select the channels and click **Save**. Only public channels are listed. The
-Amplify Console bot joins each channel you add. Choosing channels requires an organization admin.
+To choose public channels, on **Connections**, click **Channels** on the Slack workspace's card. In the
+**Slack channels** dialog, select the channels and click **Save**. The Amplify Console bot joins each channel
+you add. Choosing channels requires an organization admin.
+
+### Private channels
+
+Private channels don't need an admin. Any member of a private channel can turn the agent on there by running
+`/invite @Amplify Console` in the channel, and turn it off again with `/remove @Amplify Console`.
+
+- **Only the channel's members can see its conversations.** A conversation started in a private channel can be
+  opened in Console only by people who are in that channel, including the person who started it. Someone who
+  leaves the channel loses access within a few minutes.
+- **Removing the agent closes the channel's conversations.** After `/remove`, they can no longer be opened from
+  Console.
+- **The Slack channels dialog lists private channels the agent is in** as *Enabled by invite*. They can't be
+  turned off there.
+- **Channels shared with other organizations aren't supported.** If you mention the agent in one, it replies
+  once to say so and does nothing else.
+
+If the dialog says **Reconnect Slack to use private channels**, the app was installed before private channels
+were supported. An organization admin adds the app to Slack again from **Connections** and approves the new
+permissions. Until then, only public channels are listed.
 
 When someone in a chosen channel mentions **@Amplify Console**:
 
@@ -106,7 +126,7 @@ When someone in a chosen channel mentions **@Amplify Console**:
 
 A channel conversation is shared with your organization, because everyone in the channel can already read it.
 Anyone in your organization whose Slack account matches their Console account can open it from the thread's
-**Open in Console** link and carry on from there:
+**Open in Console** link and carry on from there. For a private channel, that's only the channel's members.
 
 - **Messages sent from Console appear in the thread.** The agent posts them as
   *Name* (from Console), followed by its answer, so the people in the channel see the whole conversation.
@@ -127,8 +147,9 @@ person who started it, and no one else can open or continue it.
 Add a **Post to Slack** output to a workflow to post a summary of every completed run to a channel: the
 workflow's name and the run's summary, counts by severity, up to five top findings, and an **Open run**
 button. If the run failed, the message says so. In the workflow editor's **Output** section, add a
-**Post to Slack** output, pick the **Workspace** and **Channel**, and click **Add output**. Only public
-channels are listed.
+**Post to Slack** output, pick the **Workspace** and **Channel**, and click **Add output**. The list shows
+public channels and the private channels the app was invited to. You can only choose a private channel you're a
+member of.
 
 See [outputs](/workflows/outputs#post-to-slack) for how outputs are dispatched and how to check delivery.
 
@@ -146,7 +167,8 @@ steps. Everything they post appears as **Amplify Console**.
 
 Each tool takes the Slack workspace ID and the channel ID, not the channel's name. In a workflow step, put both
 IDs in the agent's instructions. Agents can post to any public channel without inviting the bot. To post in a
-private channel, invite **@Amplify Console** to it first.
+private channel, invite **@Amplify Console** to it first. In chat, the agent posts in a private channel only if
+you're a member of it.
 
 When you're talking to the agent in Slack, it posts somewhere other than your conversation only when you
 explicitly ask it to.
@@ -157,7 +179,8 @@ explicitly ask it to.
 - Edit or delete messages, or remove reactions
 - Create channels, invite or remove members, or change any workspace or channel setting
 - Read files or attachments, or fetch links shared in a message
-- Answer @-mentions in channels an admin hasn't chosen, or in private channels
+- Answer @-mentions in public channels an admin hasn't chosen, in private channels it hasn't been invited to,
+  or in channels shared with other organizations
 - Answer a channel thread reply that doesn't @-mention it
 
 ## What Amplify stores
@@ -165,8 +188,9 @@ explicitly ask it to.
 - **Conversations are kept as Console chat transcripts.** Each Slack conversation with the agent is saved as a
   chat session owned by the person who started it, with every message and the agent's replies. They can
   reopen it in Console. A channel conversation can also be opened by anyone in your organization who joins it
-  (see [Continuing a channel conversation in Console](#continuing-a-channel-conversation-in-console)); a
-  direct-message conversation only by its owner.
+  (see [Continuing a channel conversation in Console](#continuing-a-channel-conversation-in-console)), a
+  private-channel conversation only by the channel's members, and a direct-message conversation only by its
+  owner.
 - **Other Slack content is processed, not kept.** Message text is used to answer, and Amplify stores only the
   identifiers that link a Slack thread to its Console conversation (workspace, channel, and thread), plus the
   Slack and Console identities of the people in a shared conversation and which of them sent each message.
