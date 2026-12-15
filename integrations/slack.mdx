@@ -94,8 +94,8 @@ Private channels don't need an admin. Any member of a private channel can turn t
 - **Only the channel's members can see its conversations.** A conversation started in a private channel can be
   opened in Console only by people who are in that channel, including the person who started it. Someone who
   leaves the channel loses access within a few minutes.
-- **Removing the agent closes the channel's conversations.** After `/remove`, they can no longer be opened from
-  Console.
+- **Removing the agent closes the channel's conversations.** Within a few minutes of `/remove`, they can no
+  longer be opened from Console. Inviting the agent back doesn't reopen them: mention it in a new thread instead.
 - **The Slack channels dialog lists private channels the agent is in** as *Enabled by invite*, but only the ones
   you're a member of. They can't be turned off there.
 - **Channels shared with other organizations aren't supported.** If you mention the agent in one, it replies
@@ -103,7 +103,8 @@ Private channels don't need an admin. Any member of a private channel can turn t
 
 If the dialog says **Reconnect Slack to use private channels**, the app was installed before private channels
 were supported. An organization admin adds the app to Slack again from **Connections** and approves the new
-permissions. Until then, only public channels are listed.
+permissions. Until then, only public channels are listed, and the agent won't answer in private channels even
+when invited.
 
 When someone in a chosen channel mentions **@Amplify Console**:
 
